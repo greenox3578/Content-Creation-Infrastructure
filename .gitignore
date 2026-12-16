@@ -1,0 +1,26 @@
+# مخرجات التشغيل
+output/
+out/
+*.mp4
+*.wav
+*.mp3
+*.m4a
+*.srt
+*.ass
+
+# النماذج والأوزان (كبيرة الحجم)
+models/
+*.onnx
+*.gguf
+*.bin
+*.ckpt
+*.safetensors
+
+# بايثون
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# إعدادات محلية
+.env
