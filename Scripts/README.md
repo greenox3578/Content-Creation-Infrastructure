@@ -20,6 +20,34 @@
 3. **السكريبت:** اختار زاوية واكتب البرومبت بالهيكل اللي في `Templates/06_script_with_ollama.sh` (هوك، مقدمة، متن، خاتمة، دعوة لاتخاذ إجراء).
 4. **المراجعة:** اطلب من النموذج يقيّم السكريبت ويقصّره 20%، وبعدها عدّل بإيدك.
 
+## سكريبت التشغيل الكامل: `mg_ai_pipeline.sh`
+
+سكريبت واحد بيوصّل مفاتيح الخزنة بخط الإنتاج: يكتب سكريبت ريل عربي، ويفرّغ صوت أو فيديو لنص عربي. مفيش مفتاح في الكود ولا في المستودع: بيقرا نسخة الخزنة وقت التشغيل ويمسحها بعد ما يخلص.
+
+```bash
+# سكريبت ريل: هوك + متن + دعوة لاتخاذ إجراء
+bash Scripts/mg_ai_pipeline.sh script --topic "الهيمكسازول وفطر الجذور" --seconds 45
+
+# تفريغ صوت أو فيديو: نص + SRT
+bash Scripts/mg_ai_pipeline.sh transcribe --input voice.m4a --lang ar
+```
+
+**سلسلة الاحتياط** (اتجرّبت فعليًا 17 ديسمبر 2026):
+
+| الخطوة | الأساسي | لو فشل |
+|---|---|---|
+| سكريبت الريل | Gemini `gemini-3.5-flash-lite` | OpenRouter `nemotron-3-ultra-550b:free` → Groq `gpt-oss-120b` |
+| تفريغ الصوت | Groq `whisper-large-v3` (نص + SRT) | Gemini `gemini-transcribe-1` (نص بس) |
+
+**المفاتيح:** قبل التشغيل لازم نسخة من الخزنة في `~/.vault`:
+
+```bash
+tools vault write-file --name "Gemini API key" --key password --return-channel whatsapp
+# ونفس الأمر لـ "OpenRouter API key" و "Groq API key"
+```
+
+السكريبت بيدوّر على `~/.vault/<prefix>-*/password`، ولو لقى متغير بيئة (`GEMINI_API_KEY` / `OPENROUTER_API_KEY` / `GROQ_API_KEY`) بيمشي عليه، وفي الآخر بيمسح النسخ اللي قراها بـ `shred -u`. أمر `bash Scripts/mg_ai_pipeline.sh check` بيوريك المفاتيح اللي شايفها من غير ما يطبع قيمتها.
+
 ## ملاحظات مهمة
 
 - لو محتاج موديل أكبر من اللي على جهازك، أو محتاج سرعة أو قراءة صور: [`AI_APIs/README.md`](../AI_APIs/README.md) فيه Gemini و OpenRouter بمفتاح مجاني.
