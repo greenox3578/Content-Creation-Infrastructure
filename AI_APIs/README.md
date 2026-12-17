@@ -18,7 +18,7 @@
 ## ١) Google Gemini API
 
 - المفتاح: https://aistudio.google.com ← Create API key. مجاني، مفيش كارت.
-- الموديل المجاني الأساسي: `gemini-4-hydrogen`. فيه كمان `gemini-flash-latest` و `gemini-3.8-flash`.
+- الموديل المجاني الأساسي: `gemini-3.5-flash-lite` (متحقق إنه شغال). فيه كمان `gemini-4-hydrogen` (بديل اختياري — بيرجع 503 وقت الضغط) و `gemini-flash-latest` و `gemini-3.8-flash`.
 - بيفهم الصور في نفس الطلب (متحقق: قرأ ملصق تجريبي ونصه صح).
 - للتفريغ الصوتي فيه `gemini-transcribe-1` (30 طلب/دقيقة، 300/يوم على المجاني).
 - مش على المجاني: `nano-banana-3` (توليد صور) و `lyria-4` (موسيقى).
@@ -27,7 +27,7 @@
 export GEMINI_API_KEY="..."
 # اسأل سؤال سريع
 jq -n '{contents:[{parts:[{text:"اكتب فكرة فيديو عن التسميد النيتروجيني"}]}]}' \
-| curl -sS --fail "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${GEMINI_API_KEY}" \
+| curl -sS --fail "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}" \
     -H 'Content-Type: application/json' -d @- \
 | jq -r '.candidates[0].content.parts[0].text'
 # اعرف الموديلات المتاحة لحسابك (أضمن من أي قايمة مكتوبة)
@@ -79,10 +79,10 @@ curl -sS --fail https://api.groq.com/openai/v1/chat/completions \
 
 | المهمة | الأنسب | البديل |
 |---|---|---|
-| كتابة سكريبت أو وصف منتج بالعربي | Gemini (`gemini-4-hydrogen`) | OpenRouter (`nemotron-3-ultra`) |
+| كتابة سكريبت أو وصف منتج بالعربي | Gemini (`gemini-3.5-flash-lite`) | OpenRouter (`nemotron-3-ultra`) |
 | رد سريع قصير | Groq (`gpt-oss-120b`) | Gemini flash-lite |
 | تفريغ صوت/فيديو | Groq (`whisper-large-v3`) | Gemini transcribe، أو faster-whisper محلي |
-| قراءة صورة ملصق أو فاتورة أو ورقة نبات | OpenRouter (`nemotron-3.5-super-vl`) | Gemini (`gemini-4-hydrogen` بياخد صور) |
+| قراءة صورة ملصق أو فاتورة أو ورقة نبات | OpenRouter (`nemotron-3.5-super-vl`) | Gemini (`gemini-3.5-flash-lite` أو `gemini-4-hydrogen`، بياخدوا صور) |
 | تفكير طويل ومراجعة | OpenRouter (`glm-5.3`) | Gemini pro |
 | صوت عربي (تعليق) | Piper محلي | Groq `orpheus-arabic-saudi` |
 
