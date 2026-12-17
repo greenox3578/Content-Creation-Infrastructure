@@ -25,6 +25,7 @@
 | 13 | `13_gemini_transcribe.sh` | تفريغ صوت بـ Gemini Transcribe 1 | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 13_gemini_transcribe.sh voice.ogg out.txt ar-EG` |
 | 14 | `14_gemini_sheet_audit.sh` | تدقيق شيت كامل (تناقضات/نواقص/تصنيفات/تكرار) في طلب Gemini واحد | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 14_gemini_sheet_audit.sh sheet.xlsx audit/` |
 | 15 | `15_read_qr_barcode.py` | قراءة QR والباركود الخطي من صورة أو فولدر، لو ظاهرين بوضوح | `pip install opencv-contrib-python-headless` | `python3 15_read_qr_barcode.py ./image-or-folder` |
+| 16 | `16_ocr_space_read.sh` | قراءة فاتورة أو جدول أو ملصق **مطبوع** بـ OCR.space، وبيرجّع الجدول Markdown | `curl` + `jq` + ImageMagick أو ffmpeg + مفتاح OCR.space (من الخزنة) | `bash 16_ocr_space_read.sh invoice.jpg 3` |
 
 ## خط إنتاج كامل في 6 أوامر
 
@@ -46,6 +47,7 @@ GROQ_API_KEY=... bash 11_groq_transcribe.sh voice.wav subs ar             # 3) �
 python 05_slideshow_moviepy.py --images ./img --audio voice.wav --out draft.mp4
 bash 04_burn_subtitles.sh draft.mp4 subs.srt final.mp4
 GEMINI_API_KEY=... bash 12_read_image.sh label.jpg                        # أي صورة محتاج تقراها
+bash 16_ocr_space_read.sh invoice.jpg 3                                   # فاتورة/جدول مطبوع -> جدول Markdown
 ```
 
 ## نصائح
@@ -54,4 +56,5 @@ GEMINI_API_KEY=... bash 12_read_image.sh label.jpg                        # أي
 - خلّي المخرجات في مجلد `output/` (موجود في `.gitignore`) عشان المستودع يفضل نضيف.
 - أي مفتاح أو إعداد خاص يتحط في متغيرات بيئة، مش في الملف.
 - القوالب 09 لـ 12 محتاجة مفتاح مجاني في متغير بيئة (`GEMINI_API_KEY` / `OPENROUTER_API_KEY` / `GROQ_API_KEY`). الحدود المجانية بتتغير، وموثّقة في `AI_APIs/README.md` بتاريخ تحقق.
+- القالب 16 بياخد مفتاح OCR.space من الخزنة وقت التشغيل (`tools vault write-file`)، وبيقراه في ملف مؤقت `0600` ويتمسح بعد التشغيل. لو شغال بره بيئة الخزنة: `OCR_SPACE_API_KEY` أو `OCR_SPACE_KEY_FILE`. المفتاح ما بيتكتبش في الملف ولا في المستودع. الحدود والأكواد في `AI_APIs/ocr-space.md`.
 - لو أمر فشل، اقرأ رسالة الخطأ كاملة: أغلب المشاكل مسار غلط أو مكتبة ناقصة.

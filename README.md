@@ -44,7 +44,7 @@
 ```
 1) سكريبت بمفتاح      ->  Templates/09_gemini_script.sh   أو  10_openrouter_script.sh
 2) تفريغ صوت          ->  Templates/11_groq_transcribe.sh
-3) قراءة ملصق/فاتورة  ->  AI_APIs/ocr-space.md (OCR.space، للمطبوع)
+3) قراءة ملصق/فاتورة  ->  Templates/16_ocr_space_read.sh (OCR.space، للمطبوع — الشرح والحدود في AI_APIs/ocr-space.md)
    أو خط يدوي/تخطيط معقّد ->  Templates/12_read_image.sh (موديل رؤية)
 4) الباقي             ->  نفس خط الإنتاج المحلي (صور، تجميع، حرق ترجمة)
 ```
