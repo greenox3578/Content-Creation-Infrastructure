@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البنية التحتية لصناعة المحتوى — أدوات مجانية ومفتوحة المصدر</title>
+<meta name="description" content="خريطة أدوات مجانية ومفتوحة المصدر لصناعة المحتوى: سكريبت، تعليق صوتي، تفريغ، صور، مونتاج برمجي، وقوالب جاهزة، مع دليل عربي.">
+<style>
+  :root{
+    --bg:#f7f7f4; --card:#ffffff; --ink:#1b211f; --muted:#5c6763;
+    --line:#e2e4de; --accent:#1f6f4f; --accent-soft:#eaf3ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Cairo",system-ui,-apple-system,sans-serif;
+    line-height:1.75; font-size:17px;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  header.hero{
+    background:linear-gradient(180deg,#103c2c 0%,#1f6f4f 100%);
+    color:#fff; padding:64px 0 56px; border-bottom:4px solid #0c2b20;
+  }
+  header.hero h1{margin:0 0 12px; font-size:2.1rem; line-height:1.35}
+  header.hero p{margin:0; color:#d8e8e0; font-size:1.05rem; max-width:44em}
+  .tag{display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+       color:#eaf3ee; font-size:.82rem; padding:3px 12px; border-radius:999px; margin-bottom:18px}
+  .cta{margin-top:26px; display:flex; gap:12px; flex-wrap:wrap}
+  .btn{display:inline-block; background:#fff; color:#103c2c; font-weight:600; padding:11px 22px;
+       border-radius:10px; border:1px solid #fff}
+  .btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
+  .btn:hover{text-decoration:none; opacity:.92}
+  section{padding:44px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-size:1.4rem; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 26px; font-size:.98rem}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:0; padding:0; list-style:none}
+  .steps li{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:.95rem}
+  .steps .n{display:inline-block; min-width:22px; height:22px; line-height:22px; text-align:center;
+    background:var(--accent-soft); color:var(--accent); border-radius:6px; font-size:.8rem; font-weight:700; margin-left:8px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px}
+  .card h3{margin:0 0 4px; font-size:1.08rem}
+  .card .desc{margin:0 0 12px; color:var(--muted); font-size:.9rem}
+  .card ul{margin:0; padding-right:18px; font-size:.94rem}
+  .card li{margin-bottom:4px}
+  .card .repo{font-size:.8rem; color:var(--muted); direction:ltr; display:inline-block}
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.94rem}
+  th,td{text-align:right; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:var(--accent-soft); color:#12402f; font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td code, pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direction:ltr; display:inline-block; font-size:.86rem}
+  pre{background:#11201a; color:#e6efe9; padding:16px 18px; border-radius:12px; overflow-x:auto; direction:ltr; text-align:left; font-size:.88rem; line-height:1.9}
+  .note{background:var(--card); border:1px solid var(--line); border-right:4px solid var(--accent); border-radius:10px; padding:14px 18px; font-size:.95rem}
+  .note ul{margin:8px 0 0; padding-right:18px}
+  footer{padding:34px 0 48px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line)}
+  @media (max-width:520px){ header.hero h1{font-size:1.55rem} body{font-size:16px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">أدوات مجانية ومفتوحة المصدر</span>
+    <h1>البنية التحتية لصناعة المحتوى</h1>
+    <p>خريطة أدوات تغطي دورة صناعة المحتوى كاملة: من الفكرة وكتابة السكريبت، للتعليق الصوتي والتفريغ، لتوليد الصور، لحد المونتاج البرمجي وإنتاج الفيديو. مع دليل عربي وقوالب أوامر جاهزة تنسخها لمشروعك وتشتغل عليها.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/greenox3578/Content-Creation-Infrastructure">المستودع على GitHub</a>
+      <a class="btn ghost" href="#templates">القوالب الجاهزة</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="pipeline">
+    <h2>خط الإنتاج في 8 خطوات</h2>
+    <p class="sub">كل خطوة مستقلة: تقدر تستخدم جزء منها بس، وتستبدل أي أداة ببديل بنفس الوظيفة.</p>
+    <ul class="steps">
+      <li><span class="n">1</span>فكرة + بحث</li>
+      <li><span class="n">2</span>سكريبت نهائي</li>
+      <li><span class="n">3</span>تعليق صوتي</li>
+      <li><span class="n">4</span>تحسين الصوت</li>
+      <li><span class="n">5</span>تفريغ وترجمة</li>
+      <li><span class="n">6</span>صور ومشاهد</li>
+      <li><span class="n">7</span>تجميع الفيديو</li>
+      <li><span class="n">8</span>حرق الترجمة والتصدير</li>
+    </ul>
+  </section>
+
+  <section id="folders">
+    <h2>المجلدات</h2>
+    <p class="sub">كل مجلد فيه ملف شرح عربي: الأدوات، الترخيص، وأمر البداية، وخطوات الاستعمال مع بعضها.</p>
+    <div class="cards">
+
+      <div class="card">
+        <h3><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Scripts/README.md">Scripts</a></h3>
+        <p class="desc">الأفكار، البحث، وكتابة السكريبت بنماذج محلية.</p>
+        <ul>
+          <li><a href="https://github.com/ollama/ollama">Ollama</a> <span class="repo">ollama/ollama</span></li>
+          <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> <span class="repo">ggml-org/llama.cpp</span></li>
+          <li><a href="https://github.com/oobabooga/textgen">textgen</a> <span class="repo">oobabooga/textgen</span></li>
+          <li><a href="https://github.com/huggingface/transformers">Transformers</a> <span class="repo">huggingface/transformers</span></li>
+          <li><a href="https://github.com/searxng/searxng">SearXNG</a> <span class="repo">searxng/searxng</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Audio/README.md">Audio</a></h3>
+        <p class="desc">تعليق صوتي، تنظيف الصوت، وتفريغ لنص.</p>
+        <ul>
+          <li><a href="https://github.com/openai/whisper">Whisper</a> · <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> · <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a></li>
+          <li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> · <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a></li>
+          <li><a href="https://github.com/jiaaro/pydub">pydub</a> · <a href="https://github.com/Rikorose/DeepFilterNet">DeepFilterNet</a></li>
+          <li><a href="https://github.com/FFmpeg/FFmpeg">FFmpeg</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Visuals/README.md">Visuals</a></h3>
+        <p class="desc">توليد الصور، إزالة الخلفيات، ومعالجة المرئيات.</p>
+        <ul>
+          <li><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a> <span class="repo">Comfy-Org/ComfyUI</span></li>
+          <li><a href="https://github.com/huggingface/diffusers">Diffusers</a> <span class="repo">huggingface/diffusers</span></li>
+          <li><a href="https://github.com/danielgatis/rembg">rembg</a> <span class="repo">danielgatis/rembg</span></li>
+          <li><a href="https://github.com/opencv/opencv">OpenCV</a> <span class="repo">opencv/opencv</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Video_Automation/README.md">Video_Automation</a></h3>
+        <p class="desc">المونتاج البرمجي، الترجمة، وإنتاج الفيديو.</p>
+        <ul>
+          <li><a href="https://github.com/FFmpeg/FFmpeg">FFmpeg</a> <span class="repo">FFmpeg/FFmpeg</span></li>
+          <li><a href="https://github.com/Zulko/moviepy">MoviePy</a> <span class="repo">Zulko/moviepy</span></li>
+          <li><a href="https://github.com/abhiTronix/vidgear">VidGear</a> <span class="repo">abhiTronix/vidgear</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/README.md">Templates</a></h3>
+        <p class="desc">8 قوالب أوامر وسكريبتات جاهزة تنسخها لأي مشروع.</p>
+        <ul>
+          <li>تفريغ صوت · تعليق صوتي · تنظيف صوت</li>
+          <li>حرق ترجمة · شرائح صور</li>
+          <li>سكريبت بنموذج محلي</li>
+          <li>إزالة خلفية · تحويل 9:16</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="templates">
+    <h2>القوالب الجاهزة</h2>
+    <p class="sub">كل ملف قالب: انسخه لمشروعك، عدّل المتغيرات في أوله، وشغّله. مفيش مفاتيح ولا حسابات مطلوبة.</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>الملف</th><th>بيعمل إيه</th><th>المتطلبات</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/01_transcribe_whisper.sh">01_transcribe_whisper.sh</a></td><td>تفريغ صوت أو فيديو لنص وملف SRT</td><td><code>faster-whisper</code></td></tr>
+        <tr><td>02</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/02_tts_piper.sh">02_tts_piper.sh</a></td><td>تحويل نص لتعليق صوتي مع تسوية المستوى</td><td><code>piper-tts</code> + ملف صوت</td></tr>
+        <tr><td>03</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/03_clean_audio.sh">03_clean_audio.sh</a></td><td>تنظيف ضوضاء وتسوية وقص الصمت</td><td><code>ffmpeg</code> · <code>pydub</code></td></tr>
+        <tr><td>04</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/04_burn_subtitles.sh">04_burn_subtitles.sh</a></td><td>حرق الترجمة على الفيديو بتنسيق مقروء</td><td><code>ffmpeg</code> + خط عربي</td></tr>
+        <tr><td>05</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/05_slideshow_moviepy.py">05_slideshow_moviepy.py</a></td><td>صور + صوت إلى فيديو</td><td><code>moviepy</code></td></tr>
+        <tr><td>06</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/06_script_with_ollama.sh">06_script_with_ollama.sh</a></td><td>توليد سكريبت فيديو بنموذج محلي</td><td>Ollama + <code>jq</code></td></tr>
+        <tr><td>07</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/07_remove_background.sh">07_remove_background.sh</a></td><td>إزالة خلفية صور بدفعة واحدة</td><td><code>rembg[cli]</code></td></tr>
+        <tr><td>08</td><td><a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/Templates/08_vertical_reframe.sh">08_vertical_reframe.sh</a></td><td>تحويل 16:9 إلى 9:16 للشورتس والريلز</td><td><code>ffmpeg</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="start">
+    <h2>ابدأ في دقيقة</h2>
+    <p class="sub">المستودع خريطة أدوات وقوالب، مش تطبيق جاهز بضغطة. نزّله الأول وتفرّج على الملفات.</p>
+<pre><code>git clone https://github.com/greenox3578/Content-Creation-Infrastructure.git
+cd Content-Creation-Infrastructure
+
+# المتطلب الأساسي لأغلب الخطوات
+ffmpeg -version</code></pre>
+    <p class="sub" style="margin-top:18px">بعدها افتح ملف المجلد اللي محتاجه وامشي على «إزاي تبدأ خطوة بخطوة» في
+      <a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/README.md">الشرح العربي الرئيسي</a>.</p>
+  </section>
+
+  <section id="notes">
+    <h2>قبل ما تعتمد على أي أداة</h2>
+    <div class="note">
+      <ul>
+        <li><strong>كل أداة بترخيصها.</strong> الترخيص مكتوب في ملف المجلد، وراجعه قبل الاستخدام التجاري.</li>
+        <li><strong>ترخيص النموذج منفصل عن ترخيص الأداة.</strong> بعض النماذج مسموح تجاريًا وبعضها لأ.</li>
+        <li><strong>المعلومات متحققة من GitHub API بتاريخ 16 ديسمبر 2026.</strong> أي أداة لسه محتاجة تحقق مكانها في قسم «مرشّحة للتحقق» في آخر كل ملف.</li>
+        <li><strong>مفيش أي مفاتيح أو اشتراكات أو حسابات مطلوبة</strong> في أي خطوة من الخطوات الأساسية.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    المحتوى مرجعي، وآخر تحقق من الأدوات: 16 ديسمبر 2026 ·
+    <a href="https://github.com/greenox3578/Content-Creation-Infrastructure">المستودع</a> ·
+    <a href="https://github.com/greenox3578/Content-Creation-Infrastructure/blob/main/LICENSE">الترخيص</a>
+  </div>
+</footer>
+
+</body>
+</html>

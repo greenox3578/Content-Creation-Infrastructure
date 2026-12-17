@@ -1,0 +1,46 @@
+name: فحص روابط المستودع
+
+# فحص أسبوعي لكل الروابط الخارجية في ملفات الشرح والصفحة.
+# مفيش أي أسرار أو مفاتيح هنا: الفحص بيستخدم curl عادي على روابط عامة.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # كل يوم اثنين 6:00 صباحًا UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    name: فحص الروابط
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل المستودع
+        uses: actions/checkout@v4
+
+      - name: استخراج الروابط وفحصها
+        run: |
+          set -uo pipefail
+          grep -rhoE 'https?://[^ )"<>]+' --include='*.md' --include='*.html' . \
+            | sed 's/[.,;:]*$//' | sort -u > /tmp/urls.txt
+          total=$(wc -l < /tmp/urls.txt)
+          echo "عدد الروابط الفريدة: $total"
+          broken=0
+          while IFS= read -r url; do
+            [ -z "$url" ] && continue
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 \
+              -A "Mozilla/5.0 (compatible; repo-link-check/1.0)" "$url" || echo 000)
+            case "$code" in
+              200|201|204|301|302|303|307|308|403|429) : ;;
+              *) echo "::warning::$url -> $code"; echo "- $url -> $code" >> /tmp/broken.md; broken=$((broken+1)) ;;
+            esac
+            sleep 1
+          done < /tmp/urls.txt
+          if [ "$broken" -gt 0 ]; then
+            echo "### روابط محتاجة مراجعة ($broken)" >> $GITHUB_STEP_SUMMARY
+            cat /tmp/broken.md >> $GITHUB_STEP_SUMMARY
+            echo "روابط محتاجة مراجعة: $broken"
+            exit 1
+          fi
+          echo "كل الروابط شغالة ($total رابط)."
