@@ -24,6 +24,7 @@
 | 12 | `12_read_image.sh` | قراءة نص صورة (ملصق/فاتورة) بموديل رؤية | `curl` + `jq` + `base64` + مفتاح | `GEMINI_API_KEY=... bash 12_read_image.sh label.jpg "اكتب النص"` |
 | 13 | `13_gemini_transcribe.sh` | تفريغ صوت بـ Gemini Transcribe 1 | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 13_gemini_transcribe.sh voice.ogg out.txt ar-EG` |
 | 14 | `14_gemini_sheet_audit.sh` | تدقيق شيت كامل (تناقضات/نواقص/تصنيفات/تكرار) في طلب Gemini واحد | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 14_gemini_sheet_audit.sh sheet.xlsx audit/` |
+| 15 | `15_read_qr_barcode.py` | قراءة QR والباركود الخطي من صورة أو فولدر، لو ظاهرين بوضوح | `pip install opencv-contrib-python-headless` | `python3 15_read_qr_barcode.py ./image-or-folder` |
 
 ## خط إنتاج كامل في 6 أوامر
 
