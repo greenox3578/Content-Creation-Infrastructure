@@ -22,6 +22,7 @@
 | 10 | `10_openrouter_script.sh` | نفس السكريبت بمفتاح OpenRouter | `curl` + `jq` + `OPENROUTER_API_KEY` | `OPENROUTER_API_KEY=... bash 10_openrouter_script.sh "موضوع" 60 script.md` |
 | 11 | `11_groq_transcribe.sh` | تفريغ صوت لـ SRT و TXT بـ Groq whisper | `curl` + `jq` + `python3` + `GROQ_API_KEY` | `GROQ_API_KEY=... bash 11_groq_transcribe.sh voice.mp3 subs ar` |
 | 12 | `12_read_image.sh` | قراءة نص صورة (ملصق/فاتورة) بموديل رؤية | `curl` + `jq` + `base64` + مفتاح | `GEMINI_API_KEY=... bash 12_read_image.sh label.jpg "اكتب النص"` |
+| 13 | `13_gemini_transcribe.sh` | تفريغ صوت بـ Gemini Transcribe 1 | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 13_gemini_transcribe.sh voice.ogg out.txt ar-EG` |
 
 ## خط إنتاج كامل في 6 أوامر
 
