@@ -7,6 +7,7 @@
 | FFmpeg | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | LGPL-2.1+ / GPL-2.0+ حسب بناء الحزمة | العمود الفقري: قص، دمج، تحجيم، حرق ترجمة، خلط صوت، تحويل صيغ، تسريع/تبطيء |
 | MoviePy | [Zulko/moviepy](https://github.com/Zulko/moviepy) | MIT | مونتاج ببايثون: تركيب مقاطع، نص متحرك، شرائح صور، صوت |
 | VidGear | [abhiTronix/vidgear](https://github.com/abhiTronix/vidgear) | Apache-2.0 | قراءة/كتابة فيديو عالية الأداء (خيوط متوازية + FFmpeg)، مناسبة للمعالجة على دفعات |
+| OpenTimelineIO | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | Apache-2.0 | قراءة وكتابة تايم لاين وتبادله بين برامج المونتاج (EDL / XML) |
 
 ## أهم أوامر FFmpeg اللي هتستخدمها كل يوم
 
@@ -50,8 +51,16 @@ ffmpeg -i in.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -shortest out.mp4
 - MoviePy بيعتمد على FFmpeg تحت الكواليس، فلازم يكون متثبت.
 - التصدير بياخد وقت على CPU؛ استخدم `-preset veryfast` أثناء المراجعة و`-preset slow` في النسخة النهائية.
 
+## تراخيص تانية مسموحة تجاريًا (منفصلة عن القائمة الأساسية)
+
+| الأداة | المستودع | الترخيص | ملاحظات |
+|---|---|---|---|
+| auto-editor | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense | قص الصمت والأجزاء الميتة من الفيديو أوتوماتيك، بيوفر وقت مونتاج كبير. متحقق 17 ديسمبر 2026 |
+| yt-dlp | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | تحميل مواد مرجعية وملفات فيديو للتحليل (راجع حقوق الاستخدام قبل النشر) |
+
 ## مرشّحة للتحقق (لم نتأكد منها في هذا الإصدار)
 
-- `AcademySoftwareFoundation/OpenTimelineIO` — تبادل تايم لاين بين برامج المونتاج (Apache-2.0 حسب المتوقع)؛ لم نتحقق منه.
+- `AcademySoftwareFoundation/OpenTimelineIO` — **اتحققت** (Apache-2.0، 17 ديسمبر 2026) وانتقلت للقائمة الأساسية.
 - `blender/blender` — إنتاج ثلاثي الأبعاد ومونتاج فيديو داخل Blender؛ لم نتحقق منه في هذا الإصدار.
-- `WyattBlue/auto-editor` — قص الصمت أوتوماتيك من الفيديو؛ لم نتحقق منه.
+- `WyattBlue/auto-editor` — **اتحققت** (Unlicense، 17 ديسمبر 2026) وانتقلت لقسم «تراخيص تانية مسموحة تجاريًا».
+- توليد فيديو من نص أو صورة: `Wan-Video/Wan2.2` و `Lightricks/LTX-Video` (الاتنين Apache-2.0 للكود). محتاجين كارت رسومات قوي، وترخيص الأوزان منفصل.
