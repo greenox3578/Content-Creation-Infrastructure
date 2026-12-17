@@ -23,6 +23,7 @@
 | 11 | `11_groq_transcribe.sh` | تفريغ صوت لـ SRT و TXT بـ Groq whisper | `curl` + `jq` + `python3` + `GROQ_API_KEY` | `GROQ_API_KEY=... bash 11_groq_transcribe.sh voice.mp3 subs ar` |
 | 12 | `12_read_image.sh` | قراءة نص صورة (ملصق/فاتورة) بموديل رؤية | `curl` + `jq` + `base64` + مفتاح | `GEMINI_API_KEY=... bash 12_read_image.sh label.jpg "اكتب النص"` |
 | 13 | `13_gemini_transcribe.sh` | تفريغ صوت بـ Gemini Transcribe 1 | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 13_gemini_transcribe.sh voice.ogg out.txt ar-EG` |
+| 14 | `14_gemini_sheet_audit.sh` | تدقيق شيت كامل (تناقضات/نواقص/تصنيفات/تكرار) في طلب Gemini واحد | `python3` + `GEMINI_API_KEY` | `GEMINI_API_KEY=... bash 14_gemini_sheet_audit.sh sheet.xlsx audit/` |
 
 ## خط إنتاج كامل في 6 أوامر
 
