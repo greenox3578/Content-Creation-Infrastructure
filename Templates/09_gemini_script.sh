@@ -28,7 +28,7 @@ TXT
 )
 
 jq -n --arg p "$PROMPT" '{contents:[{parts:[{text:$p}]}]}' \
-| curl -sS --fail \
+| curl -sS --fail --retry 3 --retry-delay 2 --retry-all-errors \
     "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}" \
     -H 'Content-Type: application/json' -d @- \
 | jq -r '.candidates[0].content.parts[0].text' > "$OUT"

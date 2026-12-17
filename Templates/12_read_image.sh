@@ -37,7 +37,7 @@ else
   MODEL="${GEMINI_VISION_MODEL:-gemini-4-hydrogen}"
   jq -n --arg p "$PROMPT" --arg mime "$MIME" --arg b64 "$B64" \
         '{contents:[{parts:[{text:$p},{inline_data:{mime_type:$mime,data:$b64}}]}]}' \
-  | curl -sS --fail \
+  | curl -sS --fail --retry 3 --retry-delay 2 --retry-all-errors \
       "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}" \
       -H 'Content-Type: application/json' -d @- \
   | jq -r '.candidates[0].content.parts[0].text'
