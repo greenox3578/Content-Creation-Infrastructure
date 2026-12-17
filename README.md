@@ -21,7 +21,7 @@
 | `Visuals` | توليد الصور، إزالة الخلفيات، ومعالجة الصور |
 | `Video_Automation` | المونتاج البرمجي، الترجمة والحرق على الفيديو، وإنتاج الفيديو |
 | `Templates` | قوالب أوامر وسكريبتات جاهزة تنسخها لأي مشروع جديد |
-| `AI_APIs` | الطبقة السحابية المجانية: Gemini و OpenRouter و Groq — موديلاتهم وحدودهم وقوالبهم |
+| `AI_APIs` | الطبقة السحابية المجانية: Gemini و OpenRouter و Groq و OCR.space — موديلاتهم وحدودهم وقوالبهم |
 | `Agents` | وكلاء بيشتغلوا على جهازك بمفتاح مجاني: Cline، Aider، OpenHands، وواجهات شات |
 
 ---
@@ -44,7 +44,8 @@
 ```
 1) سكريبت بمفتاح      ->  Templates/09_gemini_script.sh   أو  10_openrouter_script.sh
 2) تفريغ صوت          ->  Templates/11_groq_transcribe.sh
-3) قراءة ملصق/فاتورة  ->  Templates/12_read_image.sh
+3) قراءة ملصق/فاتورة  ->  AI_APIs/ocr-space.md (OCR.space، للمطبوع)
+   أو خط يدوي/تخطيط معقّد ->  Templates/12_read_image.sh (موديل رؤية)
 4) الباقي             ->  نفس خط الإنتاج المحلي (صور، تجميع، حرق ترجمة)
 ```
 

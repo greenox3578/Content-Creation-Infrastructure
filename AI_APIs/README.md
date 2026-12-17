@@ -7,13 +7,14 @@
 - **الحدود بتتغير**، فكل رقم مكتوب بتاريخ التحقق وجنبه اللينك الرسمي. راجع اللينك قبل ما تبني عليه شغل يومي.
 - المفاتيح في متغيرات بيئة، مش في الملفات ولا في المستودع.
 
-## التلاتة اللي شغالين
+## الأربعة اللي شغالين
 
 | الخدمة | متغير المفتاح | أحسن استخدام ليها | الحد المجاني (تحقق 17 ديسمبر 2026) | اللينك الرسمي |
 |---|---|---|---|---|
 | Google Gemini API | `GEMINI_API_KEY` | كتابة وتلخيص وترجمة، قراءة صور، تفريغ صوتي | الموديلات النصية: الحدود الرقمية مش منشورة في الدوكس، بتظهر في لوحة AI Studio. `gemini-transcribe-1`: 30 طلب/دقيقة و300/يوم. `nano-banana-3` و `lyria-4`: مش على المجاني | https://ai.google.dev/gemini-api/docs/rate-limits |
 | OpenRouter | `OPENROUTER_API_KEY` | مفتاح واحد لكتير موديلات، منهم المجاني (نص + رؤية) | 20 طلب/دقيقة و**50 طلب/يوم** للحساب اللي مشتراش 10 كريديت. 1000/يوم بعد شراء 10 كريديت مرة واحدة | https://openrouter.ai/docs/api-reference/limits |
 | Groq | `GROQ_API_KEY` | أسرع رد، وتفريغ صوتي بـ whisper | 100 طلب/يوم **لكل موديل**. `whisper-large-v3`: 10 طلب/دقيقة و1800 ثانية صوت/ساعة و7200/يوم (ساعتين) | https://console.groq.com/docs/rate-limits |
+| OCR.space | `OCR_SPACE_API_KEY` | قراءة الفواتير والجداول والملصقات المطبوعة (OCR) | 500 طلب/يوم لكل IP، و25,000 تحويل/شهر بـEngine 2 و**1,000 بـEngine 3**، وحجم الملف **1 ميجا**، وPDF **3 صفحات** | https://ocr.space/ocrapi |
 
 ## ١) Google Gemini API
 
@@ -75,6 +76,22 @@ curl -sS --fail https://api.groq.com/openai/v1/chat/completions \
 | jq -r '.choices[0].message.content'
 ```
 
+## ٤) OCR.space
+
+- المفتاح: https://ocr.space/ocrapi/freekey ← يوصل بالإيميل. مجاني، مفيش كارت. محفوظ في الخزنة باسم **«OCR.space API key»**.
+- مش موديل لغوي: خدمة OCR متخصصة. بنداء واحد بترجّع النص في JSON، وبترجّع الجدول Markdown على Engine 3.
+- النداء المعتمد: `OCREngine=3` + `isTable=true` + `language=auto` (+ `scale=true` و`detectOrientation=true`).
+- الفرق عن موديلات الرؤية: OCR.space أدق وأرخص في **المطبوع** (فواتير، جداول، ملصقات)، وموديلات الرؤية بتغلب في **الخط اليدوي** والتخطيط المعقّد.
+- **الحد الأهم:** Engine 3 عنده 1,000 تحويل في الشهر بس (حوالي 33/يوم)، فالنص المطبوع النضيف يتحوّل على Engine 2.
+- التفاصيل الكاملة (البارامترات، أكواد الأخطاء، خطة الاستخدام جوه الحدود، وأمثلة جاهزة): `AI_APIs/ocr-space.md`.
+
+```bash
+export OCR_SPACE_API_KEY="..."
+curl -sS --fail-with-body -H "apikey: ${OCR_SPACE_API_KEY}" \
+  --form "file=@invoice.jpg" --form "OCREngine=3" --form "isTable=true" --form "language=auto" \
+  https://api.ocr.space/parse/image | jq -r '.ParsedResults[].ParsedText'
+```
+
 ## إمتى نستخدم أنهي واحد
 
 | المهمة | الأنسب | البديل |
@@ -82,7 +99,8 @@ curl -sS --fail https://api.groq.com/openai/v1/chat/completions \
 | كتابة سكريبت أو وصف منتج بالعربي | Gemini (`gemini-3.5-flash-lite`) | OpenRouter (`nemotron-3-ultra`) |
 | رد سريع قصير | Groq (`gpt-oss-120b`) | Gemini flash-lite |
 | تفريغ صوت/فيديو | Groq (`whisper-large-v3`) | Gemini transcribe، أو faster-whisper محلي |
-| قراءة صورة ملصق أو فاتورة أو ورقة نبات | OpenRouter (`nemotron-3.5-super-vl`) | Gemini (`gemini-3.5-flash-lite` أو `gemini-4-hydrogen`، بياخدوا صور) |
+| قراءة فاتورة أو جدول أو ملصق **مطبوع** | OCR.space (`OCREngine=3` + `isTable=true`) | Gemini (`gemini-3.5-flash-lite`) |
+| قراءة **خط يدوي** أو تخطيط معقّد | Gemini (`gemini-3.5-flash-lite`) | OpenRouter (`nemotron-3.5-super-vl`) |
 | تفكير طويل ومراجعة | OpenRouter (`glm-5.3`) | Gemini pro |
 | صوت عربي (تعليق) | Piper محلي | Groq `orpheus-arabic-saudi` |
 
