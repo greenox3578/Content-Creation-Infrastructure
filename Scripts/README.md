@@ -59,3 +59,32 @@ tools vault write-file --name "Gemini API key" --key password --return-channel w
 
 - أدوات سحب/تحويل صفحات الويب للبحث (مثال: `scrapy/scrapy`) — الترخيص BSD؛ محتاجة مراجعة قبل الإضافة للقائمة الأساسية.
 - مكتبات تنظيم البرومبتات وتقييمها — الاختيار بيتغير بسرعة، يستحسن نراجعها قبل التثبيت.
+
+## أمر واحد للتشغيل — `mg_run.sh`
+
+`Scripts/mg_run.sh` هو نقطة التشغيل اللي بنستخدمها. بيعمل تلات حاجات في مرة واحدة:
+
+1. **يفحص المفاتيح** اللي الوضع الحالي محتاجها في `~/.vault` (من غير ما يطبع أي قيمة).
+2. **يشغّل** `mg_ai_pipeline.sh` بنفس الوسائط.
+3. **ينضّف** أي نسخة مفتاح باقية بعد التشغيل (`shred`)، حتى لو التشغيل فشل أو اتقطع.
+
+```bash
+# سكريبت ريل
+bash Scripts/mg_run.sh script --topic "الهيمكسازول وفطر الجذور" --seconds 45
+# تفريغ صوت أو فيديو
+bash Scripts/mg_run.sh transcribe --input /downloads/voice.m4a --lang ar
+# حالة المفاتيح (بدون قيم)
+bash Scripts/mg_run.sh check
+# أمر سحب المفاتيح من الخزنة
+bash Scripts/mg_run.sh pull
+```
+
+**سحب المفاتيح** (بيتنفّذ في صندوق الأدوات، سطر واحد، قبل التشغيل):
+
+```bash
+for n in "Gemini API key" "OpenRouter API key" "Groq API key"; do tools vault write-file --name "$n" --key password --return-channel telegram --json; done
+```
+
+لو نسيت السحب، `mg_run.sh` بيوقف فورًا (كود خروج 3) ويطبع نفس السطر ده — مش بيحاول يشغّل بمفاتيح ناقصة.
+
+**قواعد ثابتة:** مفيش مفتاح في أي ملف داخل الريبو، مفيش مفتاح في اللوج، ومفيش أي تعديل على الماستر من هذا الخط.
